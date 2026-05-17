@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineWave</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+
+    <div class="nav-inner">
+
+      <!-- LOGO -->
+      <a href="#" class="logo">
+
+        <div class="logo-mark">
+          ▶
+        </div>
+
+        <span class="logo-text">
+          Cine<span class="accent">Wave</span>
+        </span>
+
+      </a>
+
+      <!-- NAVIGATION -->
+      <nav class="nav-links" id="navLinks">
+
+        <a href="#trending" class="nav-link active">
+          Tendances
+        </a>
+
+        <a href="#top_rated" class="nav-link">
+          Top Rated
+        </a>
+
+        <a href="#action" class="nav-link">
+          Action
+        </a>
+
+        <a href="#scifi" class="nav-link">
+          Sci-Fi
+        </a>
+
+        <a href="#animation" class="nav-link">
+          Animation
+        </a>
+
+        <a href="#favorites" class="nav-link">
+          Favoris
+        </a>
+
+      </nav>
+
+      <!-- ACTIONS -->
+      <div class="nav-actions">
+
+        <!-- SEARCH -->
+        <div class="search-wrap">
+
+          <span class="search-icon">
+            🔍
+          </span>
+
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Rechercher un film..."
+            autocomplete="off"
+          />
+
+          <button
+            id="searchBtn"
+            class="search-btn"
+          >
+            Rechercher
+          </button>
+
+        </div>
+
+        <!-- THEME -->
+        <button
+          id="themeToggle"
+          class="icon-btn"
+        >
+          🌙
+        </button>
+
+        <!-- BURGER -->
+        <button
+          id="burger"
+          class="icon-btn burger"
+        >
+          ☰
+        </button>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+      <span class="hero-tag">
+        🔥 Plateforme Cinéma Premium
+      </span>
+
+      <h1>
+        Découvrez les meilleurs
+        <span class="accent">films</span>
+        du moment
+      </h1>
+
+      <p>
+        Explorez des milliers de films,
+        tendances et classiques du cinéma mondial.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#trending" class="btn-primary">
+          ▶ Explorer
+        </a>
+
+        <a href="#favorites" class="btn-secondary">
+          ★ Mes Favoris
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= MAIN ================= -->
+  <main class="container">
+
+    <!-- SEARCH RESULTS -->
+    <section id="searchSection" class="row hidden">
+
+      <div class="section-head">
+
+        <h2 class="row-title">
+          Résultats de recherche
+        </h2>
+
+      </div>
+
+      <div class="grid" id="searchGrid"></div>
+
+      <p id="noResults" class="empty hidden">
+        Aucun film trouvé.
+      </p>
+
+    </section>
+
+    <!-- TRENDING -->
+    <section id="trending" class="row">
+
+      <div class="section-head">
+
+        <h2 class="row-title">
+          🔥 Tendances
+        </h2>
+
+        <span class="section-badge">
+          Populaire
+        </span>
+
+      </div>
+
+      <div class="grid" data-category="trending"></div>
+
+    </section>
+
+    <!-- TOP RATED -->
+    <section id="top_rated" class="row">
+
+      <div class="section-head">
+
+        <h2 class="row-title">
+          ⭐ Mieux notés
+        </h2>
+
+        <span class="section-badge">
+          IMDb
+        </span>
+
+      </div>
+
+      <div class="grid" data-category="top_rated"></div>
+
+    </section>
+
+    <!-- ACTION -->
+    <section id="action" class="row">
+
+      <div class="section-head">
+
+        <h2 class="row-title">
+          💥 Action
+        </h2>
+
+      </div>
+
+      <div class="grid" data-category="action"></div>
+
+    </section>
+
+    <!-- SCI-FI -->
+    <section id="scifi" class="row">
+
+      <div class="section-head">
+
+        <h2 class="row-title">
+          🚀 Science-fiction
+        </h2>
+
+      </div>
+
+      <div class="grid" data-category="sci_fi"></div>
+
+    </section>
+
+    <!-- ANIMATION -->
+    <section id="animation" class="row">
+
+      <div class="section-head">
+
+        <h2 class="row-title">
+          🎨 Animation
+        </h2>
+
+      </div>
+
+      <div class="grid" data-category="animation"></div>
+
+    </section>
+
+    <!-- FAVORITES -->
+    <section id="favorites" class="row">
+
+      <div class="section-head">
+
+        <h2 class="row-title">
+          ❤️ Mes Favoris
+        </h2>
+
+      </div>
+
+      <div class="grid" id="favGrid"></div>
+
+      <p id="favEmpty" class="empty">
+        Aucun favori enregistré.
+      </p>
+
+    </section>
+
+    <!-- PAGINATION -->
+    <div class="pagination" id="pagination">
+
+      <button id="prevPage" class="btn-page">
+        ← Précédent
+      </button>
+
+      <span id="pageInfo">
+        Page 1
+      </span>
+
+      <button id="nextPage" class="btn-page">
+        Suivant →
+      </button>
+
+    </div>
+
+  </main>
+
+  <!-- ================= MODAL ================= -->
+  <div class="modal hidden" id="modal">
+
+    <div class="modal-backdrop" data-close></div>
+
+    <div class="modal-card">
+
+      <button
+        class="modal-close"
+        data-close
+      >
+        ✕
+      </button>
+
+      <div
+        class="modal-body"
+        id="modalBody"
+      ></div>
+
+    </div>
+
+  </div>
+
+  <!-- ================= TOP BUTTON ================= -->
+  <button
+    id="toTop"
+    class="to-top"
+  >
+    ↑
+  </button>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+
+    <div class="footer-content">
+
+      <h3>
+        Cine<span class="accent">Wave</span>
+      </h3>
+
+      <p>
+        Votre plateforme cinéma moderne.
+      </p>
+
+      <span>
+        © 2026 — Powered by TMDB
+      </span>
+
+    </div>
+
+  </footer>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+
+</body>
+</html>
